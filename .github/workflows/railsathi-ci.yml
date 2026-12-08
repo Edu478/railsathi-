@@ -42,4 +42,4 @@ jobs:
           echo "Required files are present."
 
       - name: Build success message
-        run: echo "TastyGo build passed"
+        run: echo "Railsathi build passed"
