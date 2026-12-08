@@ -1,0 +1,17 @@
+name: railsathi-ci
+on: 
+  branches: [main]
+  steps:
+  name: Check out code
+        uses: actions/checkout@v4
+      - name: List project files
+        run: ls -la
+      - name: Check required files
+        run: |
+          test -f README.md || { echo "README.md is missing"; exit 1; }
+          test -f app.js
+          test -f help.md
+      - name: Build message
+        run: echo "railsathi-ci passed"
+
+
