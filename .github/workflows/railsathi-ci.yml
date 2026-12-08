@@ -29,9 +29,10 @@ jobs:
           }
 
           test -f app.js || {
-            echo "ERROR: index.html is missing"
+            echo "ERROR: app.js is missing"
             exit 1
           }
+          
           echo "Required files are present."
 
       - name: Build success message
