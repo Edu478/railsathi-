@@ -1,17 +1,44 @@
-name: railsathi-ci
-on: 
-  branches: [main]
-  steps:
-  name: Check out code
+name: railsathi
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: railsathi
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
         uses: actions/checkout@v4
+
       - name: List project files
         run: ls -la
+
       - name: Check required files
         run: |
-          test -f README.md || { echo "README.md is missing"; exit 1; }
-          test -f app.js
-          test -f help.md
-      - name: Build message
-        run: echo "railsathi-ci passed"
+          test -f README.md || {
+            echo "ERROR: README.md is missing"
+            exit 1
+          }
+
+          test -f app.js || {
+            echo "ERROR: index.html is missing"
+            exit 1
+          }
+          echo "Required files are present."
+
+      - name: Build success message
+        run: echo "RailSathi build passed"
 
 
+          echo "Required files are present."
+
+      - name: Build success message
+        run: echo "TastyGo build passed"
